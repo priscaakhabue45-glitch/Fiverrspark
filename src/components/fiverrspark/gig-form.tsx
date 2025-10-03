@@ -26,9 +26,13 @@ export default function GigForm() {
     resolver: zodResolver(gigFormSchema),
     defaultValues: {
       serviceDescription: "",
+      gigTitle: "",
+      category: "",
+      subCategory: "",
       tags: [],
       basicTier: { 
         title: "Basic", 
+        description: "",
         price: 25, 
         deliveryTime: 3,
         revisions: 1,
@@ -36,6 +40,7 @@ export default function GigForm() {
       },
       standardTier: { 
         title: "Standard", 
+        description: "",
         price: 75,
         deliveryTime: 2,
         revisions: 3,
@@ -43,11 +48,16 @@ export default function GigForm() {
       },
       premiumTier: { 
         title: "Premium", 
+        description: "",
         price: 150,
         deliveryTime: 1,
         revisions: 5,
         features: allFeatures.map(f => ({...f, included: true}))
       },
+      gigDescription: "",
+      thumbnailStyle: "",
+      thumbnailPrompt: "",
+      thumbnailUrl: undefined,
     },
     mode: "onBlur",
   });
